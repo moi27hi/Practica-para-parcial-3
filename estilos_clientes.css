@@ -1,0 +1,199 @@
+/* =============================================
+   estilos_clientes.css
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f7f6;
+  display: flex;
+  flex-direction: column;   /* columna, NO row */
+  min-height: 100vh;
+}
+
+/* ---------- BARRA DE SESIÓN ---------- */
+.bienvenida-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 30px;
+  background: #f0f0ff;
+  border-bottom: 1px solid #ddd;
+  font-size: 0.9rem;
+  font-family: 'Segoe UI', sans-serif;
+  width: 100%;
+}
+
+.btn-logout {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.btn-logout:hover { background: #a71d2a; }
+
+/* ---------- MAIN ---------- */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 30px;
+  background-color: #f5f5f5;
+  width: 100%;
+}
+
+/* ---------- CONTENEDOR ---------- */
+.contenedor {
+  background: white;
+  padding: 35px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 860px;
+}
+
+.contenedor h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  color: #1b1b1b;
+}
+
+/* ---------- FORMULARIO ---------- */
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 30px;
+  margin-bottom: 30px;
+}
+
+.formulario > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formulario button {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  width: 100%;
+  font-size: 0.95rem;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52,152,219,0.15);
+}
+
+/* ---------- BOTONES ---------- */
+button {
+  padding: 10px;
+  border-radius: 4px;
+  border: none;
+  background-color: #3498db;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.95rem;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #2980b9;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.btn-eliminar {
+  background-color: #dc3545;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.btn-eliminar:hover { background-color: #a71d2a; }
+
+/* ---------- TOTAL Y NUEVA COMPRA ---------- */
+.footer-tabla {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-tabla label { white-space: nowrap; }
+.footer-tabla input { width: 160px; }
+.footer-tabla button { white-space: nowrap; }
+
+/* ---------- TABLA ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 0.93rem;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+tbody tr:hover { background-color: #f0f7ff; }
+
+/* ---------- BADGE ---------- */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge-admin    { background:#cfe2ff; color:#084298; }
+.badge-empleado { background:#d1e7dd; color:#0a3622; }
+.badge-cliente  { background:#fff3cd; color:#664d03; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 640px) {
+  .formulario { grid-template-columns: 1fr; }
+  .contenedor { padding: 20px 16px; }
+  .footer-tabla { flex-direction: column; align-items: flex-start; }
+  .bienvenida-bar { padding: 10px 16px; }
+}

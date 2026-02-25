@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel de Empleados</title>
+  <link rel="stylesheet" href="estilos_empleados.css">
+  <link rel="stylesheet" href="estilos_login.css">
+  <style>
+    .bienvenida-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 30px;
+      background: #f0f0ff;
+      border-bottom: 1px solid #ddd;
+      font-size: 0.9rem;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .btn-logout {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn-logout:hover { background: #a71d2a; }
+    .seccion-titulo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #1b1b1b;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #1a1aff;
+    }
+    #panelUsuarios { margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <app-header
+    logo="imagenes/logo_ugb.png"
+    titulo="Parcial Primer Cómputo Ingeniería en Sistemas y<br/>Redes Informáticas"
+  ></app-header>
+
+  <!-- Barra de sesión -->
+  <div class="bienvenida-bar" id="bienvenidaUsuario"></div>
+
+  <main>
+    <div class="contenedor">
+
+      <!-- ===== INVENTARIO ===== -->
+      <h2 class="seccion-titulo">📦 Registro de Inventario</h2>
+
+      <div class="formulario">
+        <div>
+          <label>ID del Producto (8 caracteres, inicia con letra):</label>
+          <input type="text" id="idProducto" placeholder="Ej: A1234567" maxlength="8">
+        </div>
+        <div>
+          <label>Nombre del producto (mín. 3 caracteres, inicia con letra):</label>
+          <input type="text" id="nombreProducto" placeholder="Ej: Manzana">
+        </div>
+        <div>
+          <label>Cantidad:</label>
+          <input type="number" id="cantidad" placeholder="0" min="1">
+        </div>
+        <div>
+          <label>Precio Unitario:</label>
+          <input type="number" id="precioUnitario" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label>Categoría:</label>
+          <select id="categoria">
+            <option value="">-- Seleccione una categoría --</option>
+            <option value="Frutas">Frutas</option>
+            <option value="Verduras">Verduras</option>
+            <option value="Abarrotes">Abarrotes</option>
+            <option value="Lácteos">Lácteos</option>
+            <option value="Bebidas">Bebidas</option>
+          </select>
+        </div>
+        <button id="btnRegistrar" disabled>Registrar Producto</button>
+      </div>
+
+      <table id="tablaInventario">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Cantidad</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <!-- ===== GESTIÓN DE USUARIOS (solo admin) ===== -->
+      <div id="panelUsuarios" style="display:none;">
+        <h2 class="seccion-titulo">👥 Gestión de Usuarios</h2>
+
+        <div class="form-usuarios">
+          <div>
+            <label>Nombre de usuario</label>
+            <input type="text" id="nuevoUsuario" placeholder="Ej: empleado1">
+          </div>
+          <div>
+            <label>Contraseña</label>
+            <input type="password" id="nuevoPassword" placeholder="Mín. 4 caracteres">
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>Rol</label>
+            <select id="nuevoRol">
+              <option value="">-- Seleccione un rol --</option>
+              <option value="empleado">Empleado</option>
+              <option value="cliente">Cliente</option>
+            </select>
+          </div>
+          <p id="errorUsuario" class="error" style="display:none; grid-column: 1/-1;"></p>
+          <button id="btnAgregarUsuario" disabled>➕ Agregar Usuario</button>
+        </div>
+
+        <table class="tabla-usuarios" id="tablaUsuarios">
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Contraseña</th>
+              <th>Rol</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <app-footer
+    integrantes='["Moisés Abelino Ramírez Rubio SMSS217724", "Erick Josué Rivera Velásquez SMSS147524"]'
+    enlaces='[{"href": "index.html", "texto": "Inicio"}, {"href": "empleados.html", "texto": "Panel de Empleados"}, {"href": "clientes.html", "texto": "Panel de Clientes"}]'
+  ></app-footer>
+
+  <script src="index.js"></script>
+  <script src="auth.js"></script>
+  <script src="empleados.js"></script>
+</body>
+</html>

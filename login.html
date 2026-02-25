@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iniciar Sesión</title>
+  <link rel="stylesheet" href="estilos_login.css">
+</head>
+<body>
+
+  <app-header
+    logo="imagenes/logo_ugb.png"
+    titulo="Parcial Primer Cómputo Ingeniería en Sistemas y<br/>Redes Informáticas"
+  ></app-header>
+
+  <main>
+    <div class="login-card">
+
+      <!-- ===== TABS ===== -->
+      <div class="tabs">
+        <button class="tab active" id="tabLogin"    onclick="mostrarTab('login')">Iniciar sesión</button>
+        <button class="tab"        id="tabRegistro" onclick="mostrarTab('registro')">Registrarse</button>
+      </div>
+
+      <!-- ===== PANEL LOGIN ===== -->
+      <div id="panelLogin">
+        <div class="login-icon">🔐</div>
+        <p class="login-subtitle">Ingresa tus credenciales para continuar</p>
+
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" placeholder="Ej: juan123">
+        </div>
+
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <div class="input-password">
+            <input type="password" id="password" placeholder="••••••••">
+            <button type="button" id="togglePassword" title="Mostrar/ocultar">👁</button>
+          </div>
+        </div>
+
+        <p id="mensajeError" class="error" style="display:none;"></p>
+        <button id="btnLogin">Ingresar</button>
+      </div>
+
+      <!-- ===== PANEL REGISTRO ===== -->
+      <div id="panelRegistro" style="display:none;">
+        <div class="login-icon">📝</div>
+        <p class="login-subtitle">Crea tu cuenta para acceder al sistema</p>
+
+        <div class="campo">
+          <label for="regUsuario">Usuario <span class="hint">(mín. 3 caracteres)</span></label>
+          <input type="text" id="regUsuario" placeholder="Ej: juan123">
+        </div>
+
+        <div class="campo">
+          <label for="regPassword">Contraseña <span class="hint">(mín. 4 caracteres)</span></label>
+          <div class="input-password">
+            <input type="password" id="regPassword" placeholder="••••••••">
+            <button type="button" id="toggleRegPassword" title="Mostrar/ocultar">👁</button>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="regPasswordConfirm">Confirmar contraseña</label>
+          <div class="input-password">
+            <input type="password" id="regPasswordConfirm" placeholder="••••••••">
+            <button type="button" id="toggleRegConfirm" title="Mostrar/ocultar">👁</button>
+          </div>
+        </div>
+
+        <p id="mensajeRegistro" class="error" style="display:none;"></p>
+        <p id="mensajeExito"   class="exito"  style="display:none;"></p>
+
+        <button id="btnRegistrarse" class="btn-crear" disabled>Crear cuenta</button>
+
+        <p class="nota-registro">
+          ℹ️ Las cuentas nuevas se registran como <strong>Cliente</strong>.<br>
+          Solo un administrador puede asignar otros roles.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <app-footer
+    integrantes='["Moisés Abelino Ramírez Rubio SMSS217724", "Erick Josué Rivera Velásquez SMSS147524"]'
+    enlaces='[{"href": "index.html", "texto": "Inicio"}]'
+  ></app-footer>
+
+  <script src="index.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
